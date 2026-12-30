@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ZE-RO CAFE MENU</title>
+<meta name="claude:search" content="A cafe QR menu for ZE-RO CAFE. Browse coffee, matcha, tea and desserts, choose options like hot or iced and milk type, and build an order. Available in English, Burmese, Chinese and Thai. Looks like a restaurant ordering page.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F1;--sf:#fff;--tx:#2B211A;--mu:#8A7B6E;--br:#7A4A21;--br2:#4A2B14;--gd:#C99A5B;--ln:#EADFD3;--no:#D64545;--sh:0 8px 24px rgba(60,36,20,.08);--p:#7A4A21;--pl:#F5EDE3;--g:#3F7D58}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter','Noto Sans Myanmar','Noto Sans Thai','Noto Sans SC',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);line-height:1.5;padding-bottom:120px}
+.container{max-width:720px;margin:0 auto;position:relative}
+.hero{background:linear-gradient(160deg,#3A2216 0%,#6B3E1F 60%,#8B5A2B 100%);color:#fff;padding:calc(40px + env(safe-area-inset-top,0px)) 22px 56px;border-radius:0 0 30px 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{overflow:hidden;width:54px;height:54px;flex:none;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:28px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;font-weight:700;letter-spacing:.5px;line-height:1.2}
+.hero p{font-size:.85rem;opacity:.85;margin-top:3px;max-width:440px}
+#lang{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:6;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.8rem}
+#lang option{color:#222}
+.setup{margin:-32px 16px 14px;background:var(--sf);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.setup label{font-weight:600;font-size:.85rem;margin-right:8px;color:var(--mu)}
+.setup input{padding:8px 14px;border:1px solid var(--ln);border-radius:999px;font-size:.9rem;width:96px;background:var(--bg);color:var(--tx)}
+.toggle{display:flex;background:var(--pl);border-radius:999px;padding:3px}
+.toggle button{padding:7px 16px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:.82rem;color:var(--mu)}
+.toggle button.on{background:var(--br);color:#fff;box-shadow:0 2px 8px rgba(122,74,33,.3)}
+#ost{cursor:pointer;display:none;margin:0 16px 12px;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--g);color:var(--tx);border-radius:14px;padding:12px 14px;font-weight:600;box-shadow:var(--sh);position:sticky;top:8px;z-index:20}
+.cats{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;position:sticky;top:0;z-index:10;background:linear-gradient(var(--bg) 80%,rgba(250,246,241,0));scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:#fff;border:1px solid var(--ln);color:var(--tx);padding:9px 18px;border-radius:999px;font-weight:600;font-size:.85rem;cursor:pointer;transition:.15s}
+.cats button.on{background:var(--br);border-color:var(--br);color:#fff;box-shadow:0 4px 12px rgba(122,74,33,.3)}
+.grid{display:grid;gap:12px;padding:4px 16px 16px}
+.card{display:flex;gap:14px;justify-content:space-between;background:var(--sf);border-radius:20px;padding:14px;box-shadow:var(--sh);border:1px solid #F1E8DD}
+.card.out{opacity:.6}
+.ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.card h3{font-size:1rem;font-weight:700}
+.pop{background:#FFF1D6;color:#9A6212;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.desc{color:var(--mu);font-size:.82rem;margin:4px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.9em;margin-bottom:auto}
+.price{font-weight:700;color:var(--br);font-size:1rem}
+.ph{position:relative;width:108px;height:108px;flex:none;margin-bottom:12px}
+.im{width:100%;height:100%;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#F3E4D0,#E3C8A3);display:flex;align-items:center;justify-content:center;font-size:42px}
+.im img{width:100%;height:100%;object-fit:cover}
+.ctl{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%)}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:var(--br);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(122,74,33,.4)}
+.st{display:flex;align-items:center;gap:2px;background:var(--g);color:#fff;border-radius:999px;box-shadow:0 6px 14px rgba(63,125,88,.4);padding:2px}
+.st button{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.st b{min-width:20px;text-align:center;font-size:.9rem}
+.so{position:absolute;left:0;right:0;bottom:-10px;margin:auto;width:max-content;background:#6b6b6b;color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);width:calc(100% - 28px);max-width:560px;background:var(--br2);color:#fff;padding:14px 18px;border-radius:18px;box-shadow:0 12px 30px rgba(40,22,10,.4);display:flex;justify-content:space-between;align-items:center;z-index:99;cursor:pointer;font-weight:700;transition:transform .3s ease}
+.bar.show{transform:translate(-50%,0)}
+.bl{display:flex;align-items:center;gap:12px}
+.badge{background:var(--gd);color:#3A2216;font-weight:800;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.modal{display:none;position:fixed;inset:0;background:rgba(30,18,10,.55);z-index:100;justify-content:center;align-items:flex-end}
+.box{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;display:flex;flex-direction:column;animation:up .28s ease}
+.box::before{content:'';width:44px;height:5px;border-radius:3px;background:#DDD0C2;margin:0 auto 12px;flex:none}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--ln)}
+.hd h2{font-size:1.15rem}
+.x{border:0;background:var(--pl);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;color:var(--mu)}
+.list{overflow-y:auto;flex-grow:1}
+.line{padding:13px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center;gap:10px}
+textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:14px;resize:none;font-size:.88rem;margin:12px 0;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--tx)}
+.chip.on{background:var(--br);border-color:var(--br);color:#fff}
+.li{flex:1;min-width:0}.lt{display:flex;justify-content:space-between;gap:10px}.lo{color:var(--mu);display:block;font-size:.8rem}
+.lq{display:flex;align-items:center;gap:10px;margin:6px 0}.lq small{color:var(--mu);margin-left:auto}.lq .qb{width:30px;height:30px;font-size:16px}
+.addn{border:0;background:none;color:var(--br);font-weight:600;font-size:.82rem;cursor:pointer;padding:4px 0}
+.ln{background:var(--pl);border-radius:10px;padding:6px 10px;font-size:.82rem;cursor:pointer;margin-top:4px}
+.ne{margin-top:6px}.ni{width:100%;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;font-size:.88rem;background:var(--bg)}
+.slip{overflow-y:auto;text-align:center;padding-bottom:6px}
+.sl-ok{width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:4px auto 8px}
+.sl-h{font-size:1.2rem;margin-bottom:4px}
+.sl-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:.78rem;border-bottom:1px dashed #CDB9A2;padding:8px 0}
+.sl-no{padding:10px 0 4px;font-size:.9rem}
+.sl-st{display:inline-block;background:#E5F2EA;color:var(--g);font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.sl-items{text-align:left;border-top:1px dashed #CDB9A2;border-bottom:1px dashed #CDB9A2;padding:6px 0;margin:6px 0}
+.sl-i{display:flex;justify-content:space-between;gap:10px;padding:7px 0}
+.sl-i small{display:block;color:var(--mu);font-size:.78rem}
+.sl-t{display:flex;justify-content:space-between;font-size:1.1rem;padding:6px 0}
+.sl-f{color:var(--mu);font-size:.75rem;margin:6px 0 12px}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;padding:12px 0}
+.btn{width:100%;background:var(--pl);color:var(--br);border:0;padding:13px;border-radius:14px;font-weight:700;cursor:pointer}
+.btn.main{background:var(--br);color:#fff;box-shadow:0 8px 20px rgba(122,74,33,.35)}
+.btn:disabled{opacity:.5}
+.ob{overflow-y:auto;flex-grow:1}
+.os{margin-bottom:18px}
+.ot{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.req,.opt{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.req{background:#FDE7E7;color:var(--no)}.opt{background:#EEF0F3;color:#6B7684}
+.og{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.oc{border:1.5px solid var(--ln);border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;background:#fff;transition:.12s}
+.oc.sel{border-color:var(--br);background:var(--pl);box-shadow:0 0 0 3px rgba(122,74,33,.12)}
+.oc span{display:block;font-size:.9rem;font-weight:700}.oc small{color:var(--mu);font-size:.75rem}
+.qty{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+.qb{width:38px;height:38px;border-radius:50%;border:0;background:var(--pl);font-size:20px;font-weight:700;cursor:pointer;color:var(--br)}
+.qb.plus{background:var(--br);color:#fff}
+.ab{display:flex;gap:10px}
+.ab button{padding:14px;border:0;border-radius:14px;cursor:pointer;font-weight:700}
+.cancel{background:var(--pl);color:var(--br);width:34%}.ok{background:var(--br);color:#fff;flex-grow:1;display:flex;justify-content:space-between;box-shadow:0 8px 20px rgba(122,74,33,.35)}
+#toast{display:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2B211A;color:#fff;padding:12px 18px;border-radius:14px;z-index:200;max-width:90%;text-align:center;font-size:.9rem}
+</style></head>
+<body>
+<div class="container">
+<select id="lang" onchange="setLang(this.value)"></select>
+<header class="hero"><div class="brand"><div class="logo" id="logo">☕</div><div><h1 id="shop"></h1><p id="tag"></p></div></div></header>
+<div id="ost" onclick="showSlip()"></div>
+<div class="setup">
+ <div><label id="lblTable"></label><input type="text" id="table" value="Table 01"></div>
+ <div class="toggle"><button class="on" id="b-din" onclick="setType('Dine-In')"></button><button id="b-take" onclick="setType('Takeaway')"></button></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="bar" id="bar" onclick="showCart(true)"><span class="bl"><span class="badge" id="count">0</span><span id="barText"></span></span><b id="barTotal"></b></div>
+
+<div class="modal" id="cartModal"><div class="box">
+ <div class="hd"><h2 id="cartTitle"></h2><button class="x" onclick="showCart(false)">✕</button></div>
+ <div class="list" id="cartList"></div>
+ <div class="chips" id="chips"></div>
+ <textarea id="remark" rows="2" oninput="syncChips()"></textarea>
+ <div class="total"><span id="totalLbl"></span><span id="cartTotal">RM 0.00</span></div>
+ <button class="btn main" id="send" onclick="checkout()"></button>
+</div></div>
+
+<div class="modal" id="slipModal" onclick="if(event.target==this)closeSlip()"><div class="box"><div id="slipBody" class="slip"></div><button class="btn main" id="slipClose" onclick="closeSlip()"></button></div></div>
+<div class="modal" id="optModal"><div class="box">
+ <div class="hd"><h2 id="optTitle"></h2><button class="x" onclick="closeOpt()">✕</button></div>
+ <div class="ob" id="optBody"></div>
+ <div class="qty"><button class="qb" onclick="optQty(-1)">-</button><b id="optQty">1</b><button class="qb plus" onclick="optQty(1)">+</button></div>
+ <div class="ab"><button class="cancel" id="optCancel" onclick="closeOpt()"></button><button class="ok" onclick="confirmOpt()"><span id="optAdd"></span><span id="optTotal">RM 0.00</span></button></div>
+</div></div>
+
+<div id="toast"></div>
+<script>
+/* ============ EDIT HERE ============ */
+
+/* 1) Your Firebase Realtime Database URL, e.g. "https://your-project-default-rtdb.firebaseio.com"
+      The menu you edit on the counter tablet (Setting > Menu setup) is loaded from here automatically. */
+const FIREBASE_URL = "https://zero-cafe-new-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+let SHOP = "ZE-RO CAFE";
+const DEFAULT_LANG = "en";          /* en, my, zh or th */
+const SHOW_REMARK = false;          /* true = show the "special request" box in the cart */
+
+/* 2) All page text, in 4 languages. Format:  key | English | မြန်မာ | 中文 | ไทย
+      Change any words you like. Keep the | separators. */
+const TEXT_LINES = `
+tagline|Fresh, clean and delicious. Our shop's finest creations.|လတ်ဆတ်သန့်ရှင်းပြီး အရသာရှိလှတဲ့ ကျွန်ုပ်တို့ဆိုင်ရဲ့ လက်ရာမွန်များ|新鲜干净、美味可口,本店精选佳作。|สดสะอาด อร่อย ผลงานเด่นของร้านเรา
+all|All Menu|မီနူးအားလုံး|全部菜单|เมนูทั้งหมด
+coffee|Coffee|ကော်ဖီ|咖啡|กาแฟ
+tea|Matcha & Tea|မက်ချာနှင့် လက်ဖက်ရည်|抹茶与茶|มัทฉะและชา
+dessert|Desserts|အချိုပွဲ|甜点|ของหวาน
+popular|Popular|လူကြိုက်များ|热门|ยอดนิยม
+add|+ Add to Order|+ မှာယူမည်|+ 加入订单|+ เพิ่มลงออเดอร์
+added|✓ Added|✓ ထည့်ပြီး|✓ 已添加|✓ เพิ่มแล้ว
+soldout|Sold out|ကုန်သွားပြီ|已售罄|หมดแล้ว
+cartBar|My Order|မှာထားသောစာရင်း|我的订单|รายการที่สั่ง
+cartTitle|Your Order|လက်ရှိမှာယူထားမှုများ|当前订单|รายการสั่งซื้อปัจจุบัน
+total|Total:|စုစုပေါင်းကျသင့်ငွေ:|应付合计:|ยอดรวม:
+confirm|Confirm Order|အော်ဒါအတည်ပြုမည်|确认下单|ยืนยันการสั่งซื้อ
+wait|Please wait...|ခေတ္တစောင့်ပါ...|请稍候...|กรุณารอสักครู่...
+remarkHint|Special requests (e.g. less sugar, no ice)...|အထူးမှာကြားလိုသည်များ ရေးရန် (ဥပမာ- ချိုပေါက်၊ ခဲမပါ)...|特殊要求(如少糖、去冰)...|คำขอพิเศษ (เช่น หวานน้อย ไม่ใส่น้ำแข็ง)...
+choose|choose options|ရွေးချယ်ရန်|请选择|เลือกตัวเลือก
+pleaseChoose|Please choose the required options.|ကျေးဇူးပြု၍ လိုအပ်တာကို ရွေးချယ်ပေးပါ။|请选择必选项。|กรุณาเลือกตัวเลือกที่จำเป็น
+empty|Your order is empty.|အော်ဒါစာရင်း မရှိသေးပါ။|订单为空。|ยังไม่มีรายการ
+sent|Your order has been sent! 🛒|အော်ဒါကို တိုက်ရိုက် ပို့ဆောင်ပြီးပါပြီဗျာ! 🛒|订单已发送! 🛒|ส่งออเดอร์เรียบร้อยแล้ว! 🛒
+noSetup|FIREBASE_URL is not set in the file.|FIREBASE_URL ကို ဖိုင်ထဲမှာ မထည့်ရသေးပါ။|文件中尚未设置 FIREBASE_URL。|ยังไม่ได้ตั้งค่า FIREBASE_URL
+netError|Network error. Please try again.|ကွန်ရက်ချိတ်ဆက်မှု ချို့ယွင်းနေပါသည်။|网络连接错误,请重试。|การเชื่อมต่อขัดข้อง กรุณาลองอีกครั้ง
+ost_new|Order received|အော်ဒါလက်ခံပြီးပါပြီ|已收到订单|ได้รับออเดอร์แล้ว
+ost_prep|Preparing your order|ပြင်ဆင်နေပါတယ်|正在制作|กำลังเตรียมออเดอร์
+ost_served|Ready! Enjoy|ပြင်ဆင်ပြီးပါပြီ၊ ခံစားပါ|已上桌,请享用|พร้อมเสิร์ฟแล้ว ทานให้อร่อย
+ost_paid|Thank you!|ကျေးဇူးတင်ပါတယ်|谢谢!|ขอบคุณ
+ost_void|Order cancelled|အော်ဒါပယ်ဖျက်ထားပါတယ်|订单已取消|ออเดอร์ถูกยกเลิก
+nt_less_sugar|Less sugar|ချိုလျှော့|少糖|หวานน้อย
+nt_no_sugar|No sugar|သကြားမထည့်|无糖|ไม่ใส่น้ำตาล
+nt_less_ice|Less ice|ရေခဲလျှော့|少冰|น้ำแข็งน้อย
+nt_no_ice|No ice|ရေခဲမထည့်|去冰|ไม่ใส่น้ำแข็ง
+nt_extra_hot|Extra hot|ပိုပူ|加热|ร้อนจัด
+addNote|Add note|မှတ်ချက်ရေးမည်|添加备注|เพิ่มหมายเหตุ
+noteHint|Note for this item...|ဒီပစ္စည်းအတွက် မှတ်ချက်...|此商品备注...|หมายเหตุสำหรับรายการนี้...
+done|Done|ပြီးပြီ|完成|เสร็จ
+SERVE TIME|Serve|ကျွေးမည့်အချိန်|上菜时间|เวลาเสิร์ฟ
+SERVE NOW|Serve now|အခုချက်ချင်းပေး|马上上|เสิร์ฟทันที
+SERVE LATER|Serve later|နောက်မှပေး|稍后上|เสิร์ฟทีหลัง
+slip_title|Order sent!|အော်ဒါပို့ပြီးပါပြီ|订单已发送!|ส่งออเดอร์แล้ว!
+slip_no|Order|အော်ဒါနံပါတ်|订单号|ออเดอร์
+slip_note|Order confirmation (not a payment receipt). Show this to our staff if needed.|အော်ဒါအတည်ပြုစာဖြစ်သည် (ငွေပေးချေစလစ်မဟုတ်)။ လိုအပ်ရင် ဝန်ထမ်းကိုပြပါ|订单确认单(非付款收据)。如有需要请向店员出示。|ใบยืนยันออเดอร์ (ไม่ใช่ใบเสร็จรับเงิน) แสดงให้พนักงานได้หากจำเป็น
+slip_close|Close|ပိတ်မည်|关闭|ปิด
+tableLbl|Table:|စားပွဲ:|桌号:|โต๊ะ:
+dine|Dine-In|ဆိုင်တွင်းစား|堂食|ทานที่ร้าน
+take|Takeaway|ယူသွား|外带|กลับบ้าน
+req|Required|လိုအပ်|必选|จำเป็น
+optl|Optional|ရွေးချယ်ခွင့်ရှိ|可选|ไม่บังคับ
+cancel|Cancel|မလုပ်တော့ပါ|取消|ยกเลิก
+addOrd|Add to Order|အော်ဒါထည့်မည်|加入订单|เพิ่มลงออเดอร์
+TEMPERATURE OPTION|Temperature|အပူချိန်|温度|อุณหภูมิ
+MILK OPTION|Milk|နို့|牛奶|นม
+ICE LEVEL|Ice level|ရေခဲပမာဏ|冰量|ปริมาณน้ำแข็ง
+HOT|Hot|ပူ|热|ร้อน
+ICED|Iced|အေး|冰|เย็น
+FRESH MILK|Fresh milk|နွားနို့လတ်|鲜奶|นมสด
+OAT MILK|Oat milk|Oat နို့|燕麦奶|นมโอ๊ต
+LESS ICE|Less ice|ရေခဲနည်း|少冰|น้ำแข็งน้อย
+NO ICE|No ice|ရေခဲမပါ|去冰|ไม่ใส่น้ำแข็ง
+`;
+
+/* 3) Backup menu, used until the counter's menu loads (or if it can't).
+      category|name|price|flags|description|photo     c=coffee t=Matcha & Tea d=Desserts
+      flags: P popular, T hot/iced, M milk, I ice level. Option prices are EXTRA amounts. */
+const DATA = `c|Ice Caramel Latte|12|P|Chilled latte blended with sweet, buttery caramel syrup.|
+c|Espresso|8||Classic rich, bold espresso shot.|
+c|Americano|10|T|Smooth black coffee made with rich espresso shots and hot water.|
+c|Latte|12|TM|Espresso with steamed milk.|
+c|Cappuccino|12|TM|Espresso with foamed milk.|
+c|Mocha|14|TM|Chocolate flavored coffee.|
+c|Vanilla Latte|14|TM|Latte with vanilla syrup.|
+c|Hazelnut Latte|14|TM|Latte with hazelnut syrup.|
+c|Caramel Macchiato|15|TM|Sweet caramel coffee delight.|
+c|Spanish Latte|15|TMP|Rich and creamy sweet coffee.|
+c|Orange Black Coffee|16|P|Refreshing orange citrus espresso.|
+c|Cold Brew|16||Smooth slow-steeped cold coffee.|
+c|Iced Matcha Espresso|18||Matcha layered with espresso.|
+t|Matcha Latte|15|TMI|Japanese green tea matcha.|
+t|Strawberry Matcha|17|TM|Matcha with strawberry flavor.|
+t|Matcha Espresso|18|TM|Matcha combined with coffee.|
+t|Matcha Lemon|17|TM|Refreshing matcha citrus tea.|
+t|Matcha Tonic|17|TM|Sparkling tonic with matcha.|
+t|Matcha Yuzu|18|TMP|Matcha blended with yuzu citrus.|
+t|Peach Tea|12||Sweet aromatic peach tea.|
+t|Lemon Tea|12||Classic refreshing lemon tea.|
+t|Jasmine Green Tea|12||Fragrant floral green tea.|
+t|Earl Grey Tea|12||Traditional bergamot black tea.|
+t|Iced Tea|11||Chilled classic sweet tea.|
+t|Signature Chocolate|15||Rich premium dark chocolate.|
+t|Mint Chocolate|16||Chocolate with cool mint flavor.|
+t|Strawberry Milk|15||Sweet creamy strawberry drink.|
+t|Yuzu Soda|15||Sparkling refreshing yuzu drink.|
+d|Original Soufflé|18|S|Soft warm airy original soufflé.|
+d|Matcha Soufflé|20|S|Airy soufflé with rich matcha flavor.|
+d|Pistachio Soufflé|22|S|Nutty flavored soft soufflé.|
+d|Signature Waffle|18|S|Golden crispy freshly baked waffle.|
+d|Matcha Ice Cream Waffle|22|PS|Waffle topped with matcha ice cream.|
+d|Classic Tiramisu|16|S|Layered espresso mascarpone dessert.|
+d|Basque Burnt Cheesecake|18|S|Rich creamy burnt cheesecake.|
+d|Matcha Basque Cheesecake|20|PS|Creamy cheesecake infused with matcha.|`;
+
+/* ============ CODE (no need to edit below) ============ */
+const $ = s => document.querySelector(s);
+let CURRENCY = '฿';
+const rm = v => CURRENCY + ' ' + (+v || 0).toFixed(2);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LANGS = [['en','English'], ['my','မြန်မာ'], ['zh','中文'], ['th','ไทย']];
+let lang = DEFAULT_LANG;
+try { const s = localStorage.getItem('zlang'); if (LANGS.some(l => l[0] === s)) lang = s; } catch (e) {}
+const D = {};
+TEXT_LINES.trim().split('\n').forEach(l => { const [k, en, my, zh, th] = l.split('|'); D[k] = {en, my, zh, th}; });
+const t = k => D[k] ? (D[k][lang] || D[k].en) : k;
+const ALIAS = {coffee:'coffee', 'matcha & tea':'tea', tea:'tea', desserts:'dessert', dessert:'dessert'};
+const catName = c => ALIAS[String(c).toLowerCase()] ? t(ALIAS[String(c).toLowerCase()]) : c;
+
+let menu = [], cart = [], cat = 'all', type = 'Dine-In', cur = null, sel = {}, qty = 1, CS = ['all'];
+
+function fromData() {
+  const L = {c:'coffee', t:'Matcha & Tea', d:'Desserts'};
+  return DATA.split('\n').map((l, i) => {
+    const [c, n, p, f, d, img] = l.split('|'), opt = [];
+    if (f.includes('T')) opt.push({t:'TEMPERATURE OPTION', r:1, c:[['HOT',0], ['ICED', c === 'c' ? 1 : 2]]});
+    if (f.includes('M')) opt.push({t:'MILK OPTION', r:1, c:[['FRESH MILK',0], ['OAT MILK',2]]});
+    if (f.includes('I')) opt.push({t:'ICE LEVEL', r:0, c:[['LESS ICE',0], ['NO ICE',0]]});
+    if (f.includes('S')) opt.push({t:'SERVE TIME', r:1, c:[['SERVE NOW',0], ['SERVE LATER',0]]});
+    return {id:i + 1, n, c:L[c], p:+p, d, pop:f.includes('P') ? 1 : 0, img:(img || '').trim(), opt, out:0};
+  });
+}
+menu = fromData();
+
+/* Menu from the counter tablet (Firebase) */
+function loadMenu() {
+  if (!FIREBASE_URL) return;
+  fetch(FIREBASE_URL.replace(/\/$/, '') + '/menu.json').then(r => r.json()).then(d => {
+    if (!d || !d.items) return;
+    const arr = (Array.isArray(d.items) ? d.items : Object.values(d.items)).filter(Boolean);
+    if (!arr.length) return;
+    menu = arr.map(m => ({id:+m.id, n:m.n, c:m.c, p:+m.p, d:m.d || '', pop:m.pop ? 1 : 0, img:m.img || '', opt:(m.opt || []).filter(Boolean), out:m.out ? 1 : 0}));
+    cart = cart.filter(c => menu.some(m => m.id === c.id));
+    drawAll();
+  }).catch(() => {});
+}
+
+const qt = new URLSearchParams(location.search).get('table');   /* e.g. menu.html?table=5 */
+if (qt) { $('#table').value = 'Table ' + qt.replace(/\D/g, ''); $('#table').readOnly = true; }
+
+function setLang(v) { lang = v; try { localStorage.setItem('zlang', v); } catch (e) {} applyText(); }
+function applyText() {
+  document.documentElement.lang = lang;
+  document.title = SHOP + ' MENU';
+  $('#lang').innerHTML = LANGS.map(([k, l]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${l}</option>`).join('');
+  $('#shop').textContent = SHOP; $('#tag').textContent = BTAG || t('tagline');
+  $('#lblTable').textContent = '🍽️ ' + t('tableLbl');
+  $('#b-din').textContent = t('dine'); $('#b-take').textContent = t('take');
+  $('#barText').textContent = t('cartBar'); $('#cartTitle').textContent = t('cartTitle');
+  $('#totalLbl').textContent = t('total'); $('#send').textContent = t('confirm');
+  $('#remark').placeholder = t('remarkHint'); $('#remark').style.display = SHOW_REMARK ? '' : 'none'; drawChips();
+  $('#optCancel').textContent = t('cancel'); $('#optAdd').textContent = t('addOrd');
+  if (cur) { $('#optTitle').textContent = cur.n + ' · ' + t('choose'); drawOpt(); }
+  drawAll();
+}
+function drawAll() { drawCats(); drawCart(); }
+
+function setType(x) { type = x; $('#b-din').classList.toggle('on', x === 'Dine-In'); $('#b-take').classList.toggle('on', x === 'Takeaway'); }
+function drawCats() {
+  CS = ['all', ...new Set(menu.map(m => m.c))];
+  if (!CS.includes(cat)) cat = 'all';
+  $('#cats').innerHTML = CS.map((c, i) => `<button class="${c === cat ? 'on' : ''}" onclick="setCat(${i})">${c === 'all' ? t('all') : esc(catName(c))}</button>`).join('');
+}
+function setCat(i) { cat = CS[i]; drawCats(); drawMenu(); }
+
+const qtyOf = id => cart.filter(c => c.id === id).reduce((s, c) => s + c.quantity, 0);
+const ICON = {coffee:'☕', tea:'🍵', dessert:'🍰'};
+const icon = c => ICON[ALIAS[String(c).toLowerCase()]] || '🍽️';
+function drawMenu() {
+  $('#grid').innerHTML = menu.filter(m => cat === 'all' || m.c === cat).map(m => {
+    const n = qtyOf(m.id);
+    return `<article class="card${m.out ? ' out' : ''}"><div class="ct"><div class="nm"><h3>${esc(m.n)}</h3>${m.pop ? `<span class="pop">★ ${t('popular')}</span>` : ''}</div><p class="desc">${esc(m.d)}</p><div class="price">${rm(m.p)}</div></div>
+    <div class="ph"><div class="im">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<span>${icon(m.c)}</span>`}</div>
+    ${m.out ? `<div class="so">${t('soldout')}</div>`
+      : n ? `<div class="ctl st"><button onclick="dec(${m.id})">−</button><b>${n}</b><button onclick="addItem(${m.id})">+</button></div>`
+      : `<button class="ctl add" aria-label="${esc(t('add'))}" onclick="addItem(${m.id})">+</button>`}</div></article>`;
+  }).join('');
+}
+
+function addItem(id) {
+  const m = menu.find(x => x.id === id);
+  if (!m || m.out) return;
+  if (!m.opt.length) return pushLine(m, '', m.p, 1);
+  cur = m; qty = 1; sel = {};
+  m.opt.forEach((g, i) => { if (g.r) sel[i] = 0; });
+  $('#optTitle').textContent = m.n + ' · ' + t('choose'); $('#optQty').textContent = 1;
+  drawOpt(); $('#optModal').style.display = 'flex';
+}
+function dec(id) { const i = cart.map(c => c.id).lastIndexOf(id); if (i >= 0) change(i, -1); }
+const unit = () => cur.p + Object.entries(sel).reduce((a, [i, j]) => a + (+cur.opt[i].c[j][1] || 0), 0);
+function drawOpt() {
+  $('#optBody').innerHTML = cur.opt.map((g, i) => `
+    <div class="os"><div class="ot"><span>${esc(t(g.t))}</span><span class="${g.r ? 'req' : 'opt'}">${g.r ? t('req') : t('optl')}</span></div>
+    <div class="og">${g.c.map((c, j) => `<div class="oc ${sel[i] === j ? 'sel' : ''}" onclick="pick(${i},${j})"><span>${esc(t(c[0]))}</span><small>+ ${rm(c[1])}</small></div>`).join('')}</div></div>`).join('');
+  $('#optTotal').textContent = rm(unit() * qty);
+}
+function pick(i, j) { if (!cur.opt[i].r && sel[i] === j) delete sel[i]; else sel[i] = j; drawOpt(); }
+function optQty(d) { qty = Math.max(1, qty + d); $('#optQty').textContent = qty; $('#optTotal').textContent = rm(unit() * qty); }
+function confirmOpt() {
+  for (let i = 0; i < cur.opt.length; i++) if (cur.opt[i].r && sel[i] === undefined) { say(t('pleaseChoose')); return; }
+  pushLine(cur, Object.entries(sel).map(([i, j]) => cur.opt[i].c[j][0]).join(', '), unit(), qty); closeOpt();
+}
+function closeOpt() { $('#optModal').style.display = 'none'; cur = null; }
+
+function pushLine(m, opts, price, q) {
+  const e = cart.find(c => c.id === m.id && c.selectedOptionsText === opts && !c.note);
+  if (e) e.quantity += q; else cart.push({id:m.id, title:m.n, selectedOptionsText:opts, finalPrice:price, quantity:q});
+  drawCart();
+}
+function change(i, d) { NOTE_I = -1; cart[i].quantity += d; if (cart[i].quantity <= 0) cart.splice(i, 1); drawCart(); }
+function drawCart() {
+  let total = 0;
+  $('#count').textContent = cart.reduce((s, c) => s + c.quantity, 0);
+  $('#cartList').innerHTML = cart.map((c, i) => {
+    const cost = c.finalPrice * c.quantity; total += cost;
+    const o = c.selectedOptionsText.split(', ').filter(Boolean).map(x => t(x)).join(', ');
+    const nt = NOTE_I === i
+      ? `<div class="ne"><input id="nin${i}" class="ni" value="${esc(c.note || '')}" placeholder="${esc(t('noteHint'))}" oninput="noteIn(${i},this.value)"><div class="chips" id="nch${i}">${CHIPS.map(k => `<button class="chip" type="button" data-k="${k}" onclick="noteChip(${i},'${k}')">${esc(t(k))}</button>`).join('')}<button class="chip on" type="button" onclick="closeNote()">${esc(t('done'))}</button></div></div>`
+      : c.note ? `<div class="ln" onclick="openNote(${i})">📝 ${esc(c.note)} ✎</div>` : `<button class="addn" onclick="openNote(${i})">✎ ${esc(t('addNote'))}</button>`;
+    return `<div class="line"><div class="li"><div class="lt"><strong>${esc(c.title)}</strong><b>${rm(cost)}</b></div>${o ? `<small class="lo">${esc(o)}</small>` : ''}<div class="lq"><button class="qb" onclick="change(${i},-1)">−</button><span>${c.quantity}</span><button class="qb plus" onclick="change(${i},1)">+</button><small>${rm(c.finalPrice)}</small></div>${nt}</div></div>`;
+  }).join('');
+  $('#cartTotal').textContent = rm(total);
+  $('#barTotal').textContent = rm(total); $('#bar').classList.toggle('show', cart.length > 0);
+  drawMenu();
+}
+function showCart(on) { $('#cartModal').style.display = on ? 'flex' : 'none'; }
+
+function checkout() {
+  if (!cart.length) { say(t('empty')); return; }
+  if (!FIREBASE_URL) { say(t('noSetup')); return; }
+  const btn = $('#send'); btn.textContent = t('wait'); btn.disabled = true;
+  const body = {
+    table: $('#table').value.trim() || 'Unspecified', type,
+    items: cart.map(c => ({title:c.title, finalPrice:c.finalPrice, quantity:c.quantity, selectedOptionsText:(c.selectedOptionsText + (c.note ? (c.selectedOptionsText ? ' | ' : '') + '📝 ' + c.note : ''))})),
+    remark: SHOW_REMARK ? $('#remark').value.trim() : '',
+    total: cart.reduce((s, c) => s + c.finalPrice * c.quantity, 0)
+  };
+  fetch(FIREBASE_URL.replace(/\/$/, '') + '/qr_orders.json', {method:'POST', body:JSON.stringify(body)})
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => { if (d && d.name) track(d.name, {table:body.table, type:body.type, items:body.items, total:body.total}); cart = []; $('#remark').value = ''; syncChips(); drawCart(); showCart(false); })
+    .catch(() => say(t('netError')))
+    .finally(() => { btn.textContent = t('confirm'); btn.disabled = false; });
+}
+
+function say(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>e.style.display='none',3500)}
+const CHIPS = ['nt_less_sugar', 'nt_no_sugar', 'nt_less_ice', 'nt_no_ice', 'nt_extra_hot'];
+function drawChips() { const c = $('#chips'); c.style.display = SHOW_REMARK ? 'flex' : 'none'; c.innerHTML = CHIPS.map(k => `<button class="chip" type="button" data-k="${k}" onclick="chip('${k}')">${esc(t(k))}</button>`).join(''); syncChips(); }
+function chip(k) { const r = $('#remark'), v = t(k), a = r.value.split(', ').filter(Boolean), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); r.value = a.join(', '); syncChips(); }
+function syncChips() { const a = $('#remark').value.split(', '); document.querySelectorAll('#chips .chip').forEach(b => b.classList.toggle('on', a.includes(t(b.dataset.k)))); }
+let BTAG = '';
+function loadBrand() {
+  if (!FIREBASE_URL) return;
+  fetch(FIREBASE_URL.replace(/\/$/, '') + '/brand.json').then(r => r.json()).then(d => {
+    if (!d) return;
+    if (d.shop) SHOP = d.shop;
+    if (d.cur) CURRENCY = d.cur;
+    BTAG = d.tag || '';
+    const lg = $('#logo');
+    if (d.logo) lg.innerHTML = `<img src="${esc(d.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`; else lg.textContent = '☕';
+    applyText();
+  }).catch(() => {});
+}
+let NOTE_I = -1;
+function openNote(i) { NOTE_I = i; drawCart(); const el = $('#nin' + i); if (el) { el.focus(); syncNoteChips(i); } }
+function closeNote() { NOTE_I = -1; drawCart(); }
+function noteIn(i, v) { cart[i].note = v; syncNoteChips(i); }
+function noteChip(i, k) { const c = cart[i], v = t(k), a = (c.note || '').split(', ').filter(Boolean), j = a.indexOf(v); if (j >= 0) a.splice(j, 1); else a.push(v); c.note = a.join(', '); const el = $('#nin' + i); if (el) el.value = c.note; syncNoteChips(i); }
+function syncNoteChips(i) { if (!cart[i]) return; const a = (cart[i].note || '').split(', '); document.querySelectorAll('#nch' + i + ' .chip[data-k]').forEach(b => b.classList.toggle('on', a.includes(t(b.dataset.k)))); }
+let MYK = []; try { MYK = JSON.parse(localStorage.getItem('zkeys') || '[]'); } catch (e) {}
+const OST = {new:'ost_new', prep:'ost_prep', served:'ost_served', paid:'ost_paid', void:'ost_void'};
+let SLIP_I = -1;
+function showSlip(i) { SLIP_I = (typeof i === 'number') ? i : MYK.length - 1; drawSlip(); }
+function closeSlip() { $('#slipModal').style.display = 'none'; }
+function drawSlip() {
+  const x = MYK[SLIP_I]; if (!x || !x.slip) return;
+  const s = x.slip, d = new Date(x.t);
+  $('#slipClose').textContent = t('slip_close');
+  $('#slipBody').innerHTML = `<div class="sl-ok">✓</div><h2 class="sl-h">${esc(t('slip_title'))}</h2>
+    <div class="sl-meta"><span>${esc(SHOP)}</span><span>${esc(d.toLocaleString())}</span></div>
+    <div class="sl-no">${esc(t('slip_no'))} <b>#${esc(String(x.k).slice(-4).toUpperCase())}</b> · ${esc(s.table)} · ${esc(s.type === 'Takeaway' ? t('take') : t('dine'))}</div>
+    <div class="sl-st">${esc(t(OST[x.s] || 'ost_new'))}</div>
+    <div class="sl-items">${s.items.map(i => { const o = i.selectedOptionsText ? i.selectedOptionsText.split(' | ').map(p => p.startsWith('📝') ? p : p.split(', ').map(z => t(z)).join(', ')).join(' | ') : ''; return `<div class="sl-i"><div><b>${i.quantity} ×</b> ${esc(i.title)}${o ? `<small>${esc(o)}</small>` : ''}</div><b>${rm(i.finalPrice * i.quantity)}</b></div>`; }).join('')}</div>
+    <div class="sl-t"><span>${esc(t('total'))}</span><b>${rm(s.total)}</b></div>
+    <p class="sl-f">${esc(t('slip_note'))}</p>`;
+  $('#slipModal').style.display = 'flex';
+}
+function track(k, slip) { MYK.push({k, t:Date.now(), slip}); MYK = MYK.slice(-3); try { localStorage.setItem('zkeys', JSON.stringify(MYK)); } catch (e) {} pollStatus(); if (slip) showSlip(MYK.length - 1); }
+async function pollStatus() {
+  const el = $('#ost');
+  if (!FIREBASE_URL) return;
+  const u = FIREBASE_URL.replace(/\/$/, ''), now = Date.now();
+  MYK = MYK.filter(x => now - x.t < 3 * 3600e3);
+  for (const x of MYK) { try { const r = await fetch(`${u}/status/${encodeURIComponent(x.k)}.json`); const s = await r.json(); x.s = s || 'new'; } catch (e) { x.s = x.s || 'new'; } }
+  const last = MYK[MYK.length - 1];
+  if (!last || (last.s === 'paid' && now - last.t > 1800e3)) { el.style.display = 'none'; return; }
+  el.textContent = t(OST[last.s] || 'ost_new') + '  ›'; el.style.display = 'block';
+  if ($('#slipModal').style.display === 'flex') drawSlip();
+}
+setInterval(pollStatus, 5000);
+applyText();
+loadMenu();
+loadBrand();
+pollStatus();
+setInterval(() => { if (!cur && $('#cartModal').style.display !== 'flex') loadMenu(); }, 60000);
+</script>
+</body></html>
